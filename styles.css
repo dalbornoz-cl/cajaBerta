@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+:root{
+  --azul:#0a4db3;--rojo:#d92727;--gris:#f3f4f6;--osc:#1f2937;--ok:#16a34a;--warn:#f59e0b
+}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial;background:var(--gris);color:var(--osc)}
+header{background:linear-gradient(90deg,var(--azul),var(--rojo));color:#fff;padding:16px}
+header h1{margin:0}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button{border:0;background:var(--azul);color:#fff;padding:8px 12px;border-radius:10px;cursor:pointer}
+button:hover{filter:brightness(.95)}
+button.danger{background:var(--rojo)}
+main{display:grid;grid-template-columns:280px 1fr 360px;gap:12px;padding:12px}
+#menu,#pedido{background:#fff;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:12px}
+#mesas{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;height:calc(100dvh - 230px);overflow:auto}
+.mesa{background:#fff;border:2px solid #e5e7eb;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.mesa h3{margin:0}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:#e5e7eb}
+.mesa.ocupada{border-color:var(--warn)}
+.mesa.cobrar{border-color:var(--ok)}
+.menu-head,.pedido-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#buscar{width:50%;padding:8px;border-radius:8px;border:1px solid #e5e7eb}
+.categoria{margin-top:10px}
+.categoria h3{margin:8px 0;background:#fafafa;padding:6px 8px;border-radius:8px;border:1px solid #eee}
+.grid-items{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.card{border:1px solid #eee;border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.card .line{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.card button{width:100%}
+#pedidoItems{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:45vh;overflow:auto}
+.item-pedido{display:grid;grid-template-columns:1.2fr 0.5fr 1fr 0.7fr 28px;gap:6px;align-items:center;background:#fafafa;border:1px solid #eee;border-radius:10px;padding:6px}
+.item-pedido .qty{display:flex;gap:4px;align-items:center;justify-content:center}
+.item-pedido .qty button{padding:4px 8px}
+.item-pedido .cant{width:56px;text-align:center}
+.pedido-foot{margin-top:8px;border-top:1px dashed #ddd;padding-top:8px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:8px}
+.totales{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.totales .total{grid-column:span 2;font-size:18px}
+footer{padding:12px;text-align:center;color:#6b7280}
+@media(max-width:1024px){main{grid-template-columns:1fr;grid-auto-rows:min-content}#mesas{height:auto}}

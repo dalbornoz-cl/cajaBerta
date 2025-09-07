@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Restó Mesas - Pedidos</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header>
+    <h1>Restó Mesas</h1>
+    <div class="controls">
+      <label>Mesas: <input id="numMesas" type="number" min="1" max="50" value="12"/></label>
+      <button id="btnAplicar">Aplicar</button>
+      <button id="btnNuevaCategoria">+ Categoría</button>
+      <button id="btnNuevoItem">+ Producto</button>
+      <button id="btnReset">Reiniciar (todo)</button>
+    </div>
+  </header>
+
+  <main>
+    <aside id="menu">
+      <div class="menu-head">
+        <h2>Menú</h2>
+        <input id="buscar" placeholder="Buscar producto..."/>
+      </div>
+      <div id="menuCategorias"></div>
+    </aside>
+
+    <section id="mesas"></section>
+
+    <aside id="pedido">
+      <div class="pedido-head">
+        <h2>Pedido <span id="mesaActual">—</span></h2>
+        <select id="estadoPedido">
+          <option>Abierto</option>
+          <option>En preparación</option>
+          <option>Servido</option>
+          <option>Para cobrar</option>
+          <option>Cerrado</option>
+        </select>
+      </div>
+      <div id="pedidoItems"></div>
+      <div class="pedido-foot">
+        <div class="row">
+          <label>Descuento (%) <input id="descuento" type="number" min="0" max="100" value="0"></label>
+          <label>Propina (%) <input id="propina" type="number" min="0" max="100" value="10"></label>
+        </div>
+        <div class="totales">
+          <div>Subtotal: <strong id="subtotal">$0</strong></div>
+          <div>Descuento: <strong id="montoDesc">$0</strong></div>
+          <div>Propina: <strong id="montoProp">$0</strong></div>
+          <div class="total">TOTAL: <strong id="total">$0</strong></div>
+        </div>
+        <div class="acciones">
+          <button id="btnGuardar">Guardar</button>
+          <button id="btnImprimir">Imprimir</button>
+          <button id="btnCerrarMesa" class="danger">Cerrar mesa</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <small>Demo simple de control de pedidos por mesa (LocalStorage). © 2025</small>
+  </footer>
+
+  <template id="tplItemPedido">
+    <div class="item-pedido">
+      <div class="nombre"></div>
+      <div class="unit">$0</div>
+      <div class="qty">
+        <button class="menos">−</button>
+        <input type="number" class="cant" min="1" value="1">
+        <button class="mas">+</button>
+      </div>
+      <div class="sum">$0</div>
+      <button class="del">✕</button>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
